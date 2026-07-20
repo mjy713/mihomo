@@ -195,6 +195,13 @@ func ParseProxy(mapping map[string]any, options ...ProxyOption) (C.Proxy, error)
 			break
 		}
 		proxy, err = outbound.NewTrustTunnel(*trustTunnelOption)
+	case "fn-tunnel", "fntunnel", "fn":
+		fnTunnelOption := &outbound.FnTunnelOption{BasicOption: basicOption}
+		err = decoder.Decode(mapping, fnTunnelOption)
+		if err != nil {
+			break
+		}
+		proxy, err = outbound.NewFnTunnel(*fnTunnelOption)
 	case "openvpn":
 		openVPNOption := &outbound.OpenVPNOption{BasicOption: basicOption}
 		err = decoder.Decode(mapping, openVPNOption)

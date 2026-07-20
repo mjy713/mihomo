@@ -53,6 +53,7 @@ const (
 	OpenVPN
 	Tailscale
 	GostRelay
+	FnTunnel
 )
 
 const (
@@ -236,6 +237,8 @@ func (at AdapterType) String() string {
 		return "Tailscale"
 	case GostRelay:
 		return "GostRelay"
+	case FnTunnel:
+		return "FnTunnel"
 	case Relay:
 		return "Relay"
 	case Selector:
